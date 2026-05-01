@@ -1,0 +1,19 @@
+{
+  "name": "bavimail",
+  "version": "0.1.0",
+  "description": "BaviMail email infrastructure skill — domains, aliases, send. Bring your own API key.",
+  "author": {
+    "name": "Adam Badar",
+    "url": "https://github.com/adam-badar"
+  },
+  "homepage": "https://bavimail.com",
+  "repository": "https://github.com/adam-badar/baviverse",
+  "license": "MIT",
+  "keywords": [
+    "email",
+    "smtp",
+    "deliverability",
+    "domains",
+    "aliases"
+  ]
+}

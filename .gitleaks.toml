@@ -1,0 +1,14 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Allowlist for documented placeholders only — never real secrets."
+paths = [
+  '''README\.md''',
+  '''plugins/.+/README\.md''',
+]
+regexes = [
+  '''bav_live_[A-Z]{4,}\.\.\.''',
+  '''<your-.+-key>''',
+  '''YOUR_API_KEY_HERE''',
+]

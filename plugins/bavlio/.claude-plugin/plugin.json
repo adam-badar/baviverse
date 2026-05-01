@@ -1,0 +1,18 @@
+{
+  "name": "bavlio",
+  "version": "0.1.0",
+  "description": "Bavlio outbound platform skill — campaigns, leads, email finder, email verification. Bring your own API key.",
+  "author": {
+    "name": "Adam Badar",
+    "url": "https://github.com/adam-badar"
+  },
+  "homepage": "https://bavlio.com",
+  "repository": "https://github.com/adam-badar/baviverse",
+  "license": "MIT",
+  "keywords": [
+    "outbound",
+    "email",
+    "campaigns",
+    "leads"
+  ]
+}
