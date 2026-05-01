@@ -10,39 +10,22 @@ A Claude Code plugin for the [Bavlio](https://bavlio.com) outbound platform.
 - Credit balance + usage queries
 - Multi-account support (BYO API key per workspace)
 
-## Install
+## Install (v0.1.0 — scaffold only)
 
 ```bash
 /plugin marketplace add adam-badar/baviverse
 /plugin install bavlio@baviverse
-/plugin config bavlio
 ```
 
-When prompted, add at least one account:
+v0.1.0 registers the plugin in the marketplace but does not yet ship commands or a config surface. The first commands and the userConfig schema land in T2.2 of the parent plan. Once they ship you'll configure your API key via `/plugin config bavlio` and get a key at https://app.bavlio.com/api-keys.
 
-```yaml
-bavlio_accounts:
-  - label: work
-    api_key: <your-bavlio-api-key>
-    environment: production
-```
+## Multi-account (planned)
 
-Get an API key at https://app.bavlio.com/api-keys.
+If you operate multiple Bavlio workspaces, the plugin will offer a `--account <label>` switch on commands. The exact config schema (single field vs JSON-encoded list vs separate plugin installs per account) lands with the first commands.
 
-## Multi-account
+## Security (when commands ship)
 
-If you operate multiple Bavlio workspaces, add multiple entries and pass `--account <label>` on commands:
-
-```bash
-/bavlio:campaigns list --account work
-/bavlio:campaigns list --account personal-dev
-```
-
-The first entry in the list is the default when `--account` is omitted.
-
-## Security
-
-Keys are stored as `sensitive: true` userConfig fields, which Claude Code routes to the macOS Keychain. They are never written to disk in plaintext by the plugin and never leave your machine except as `Authorization: Bearer <key>` headers to `api.bavlio.com`.
+API keys will be stored via Claude Code's secure-storage path (system keychain where available, falling back to `~/.claude/.credentials.json`). They will never be written to disk in plaintext by the plugin and never leave your machine except as `Authorization: Bearer <key>` headers to `api.bavlio.com`.
 
 ## License
 

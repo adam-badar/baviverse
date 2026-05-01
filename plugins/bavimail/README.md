@@ -10,33 +10,22 @@ A Claude Code plugin for [BaviMail](https://bavimail.com) email infrastructure.
 - List + inspect sent emails
 - Multi-account support (BYO API key per workspace)
 
-## Install
+## Install (v0.1.0 — scaffold only)
 
 ```bash
 /plugin marketplace add adam-badar/baviverse
 /plugin install bavimail@baviverse
-/plugin config bavimail
 ```
 
-When prompted, add at least one account:
+v0.1.0 registers the plugin in the marketplace but does not yet ship commands or a config surface. The first commands and the userConfig schema land in T2.3 of the parent plan.
 
-```yaml
-bavimail_accounts:
-  - label: work
-    api_key: <your-bavimail-api-key>
-    environment: production
-```
+## Multi-account (planned)
 
-## Multi-account
+`--account <label>` switch on commands once they ship.
 
-```bash
-/bavimail:send --account work --to founder@example.com --subject "Hello"
-/bavimail:aliases list --account personal
-```
+## Security (when commands ship)
 
-## Security
-
-Keys are stored as `sensitive: true` userConfig fields (macOS Keychain).
+API keys will be stored via Claude Code's secure-storage path (system keychain where available, falling back to `~/.claude/.credentials.json`).
 
 ## License
 

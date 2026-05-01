@@ -15,35 +15,5 @@
     "deliverability",
     "domains",
     "aliases"
-  ],
-  "userConfig": [
-    {
-      "key": "bavimail_accounts",
-      "type": "array",
-      "title": "BaviMail accounts",
-      "description": "List of BaviMail accounts to use. Each entry is an object with 'label' (string identifier you choose) and 'api_key' (a BaviMail API key from your BaviMail dashboard). Most users add ONE entry. Operators with multiple BaviMail workspaces add multiple entries and pass --account <label> on commands.",
-      "items": {
-        "type": "object",
-        "properties": {
-          "label": {
-            "type": "string",
-            "description": "Friendly name for this account (e.g., 'work', 'personal')."
-          },
-          "api_key": {
-            "type": "string",
-            "description": "BaviMail API key (sensitive — stored in macOS keychain).",
-            "sensitive": true
-          },
-          "environment": {
-            "type": "string",
-            "enum": ["production", "staging"],
-            "default": "production",
-            "description": "BaviMail API environment. Default: production."
-          }
-        },
-        "required": ["label", "api_key"]
-      },
-      "default": []
-    }
   ]
 }

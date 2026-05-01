@@ -15,7 +15,7 @@ Bring your own API keys. Plugins run locally in your Claude Code session and cal
 /plugin install bavimail@baviverse
 ```
 
-Configure your API keys via `/plugin config bavlio` and `/plugin config bavimail`. Keys are stored in macOS Keychain (sensitive userConfig fields).
+Once commands ship (T2.2 / T2.3 in the parent plan), API keys will be configured via `/plugin config bavlio` and `/plugin config bavimail`. Keys will be stored in Claude Code's secure storage (system keychain where available, falling back to `~/.claude/.credentials.json`).
 
 ## Plugins
 
@@ -24,9 +24,9 @@ Configure your API keys via `/plugin config bavlio` and `/plugin config bavimail
 | [bavlio](./plugins/bavlio) | Outbound platform: campaigns, leads, email finder, verification, sender profiles | https://api.bavlio.com |
 | [bavimail](./plugins/bavimail) | Email infrastructure: domains, aliases, transactional send | (BaviMail API) |
 
-## Multi-account support
+## Multi-account support (planned)
 
-Both plugins accept a list of `*_accounts`. Most users add one account. If you operate multiple Bavlio or BaviMail workspaces, add multiple entries and pass `--account <label>` on individual commands.
+If you operate multiple Bavlio or BaviMail workspaces, the plugin will offer an `--account <label>` switch on commands. v0.1.0 ships only the marketplace shell; the multi-account config schema and command surface land alongside the first commands in T2.2 / T2.3.
 
 ## Auto-update
 
@@ -48,7 +48,7 @@ Check the per-plugin CHANGELOG before updating in case the new version changes u
 
 ## Status
 
-`v0.1.0` (pre-release scaffolding — manifests + multi-account userConfig schema only; no commands or skills yet).
+`v0.1.0` (pre-release scaffolding — marketplace + plugin manifests only; no commands, skills, or userConfig yet).
 
 ## License
 
