@@ -1,0 +1,48 @@
+{
+  "name": "bavlio",
+  "version": "0.1.0",
+  "description": "Bavlio outbound platform skill — campaigns, leads, email finder, email verification. Bring your own API key.",
+  "author": {
+    "name": "Adam Badar",
+    "url": "https://github.com/adam-badar"
+  },
+  "homepage": "https://bavlio.com",
+  "repository": "https://github.com/adam-badar/baviverse",
+  "license": "MIT",
+  "keywords": [
+    "outbound",
+    "email",
+    "campaigns",
+    "leads"
+  ],
+  "userConfig": [
+    {
+      "key": "bavlio_accounts",
+      "type": "array",
+      "title": "Bavlio accounts",
+      "description": "List of Bavlio accounts to use. Each entry is an object with 'label' (string identifier you choose) and 'api_key' (a Bavlio API key from https://app.bavlio.com/api-keys). Most users add ONE entry. Operators with multiple Bavlio workspaces add multiple entries and pass --account <label> on commands.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "description": "Friendly name for this account (e.g., 'work', 'personal-dev')."
+          },
+          "api_key": {
+            "type": "string",
+            "description": "Bavlio API key (sensitive — stored in macOS keychain).",
+            "sensitive": true
+          },
+          "environment": {
+            "type": "string",
+            "enum": ["production", "staging"],
+            "default": "production",
+            "description": "Bavlio API environment. Default: production (api.bavlio.com)."
+          }
+        },
+        "required": ["label", "api_key"]
+      },
+      "default": []
+    }
+  ]
+}
